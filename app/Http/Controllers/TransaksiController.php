@@ -63,27 +63,29 @@ class TransaksiController extends Controller
     return view('transaksi.tambah', compact('kategori'));
     }
 
-    public function simpan(Request $request)
+public function simpan(Request $request)
 {
-    $request->validate([
-        'jenis' => 'required',
-        'kategori_id' => 'required',
-        'tanggal' => 'required|date',
-        'nominal' => 'required|numeric|min:1',
-        'keterangan' => 'nullable'
-    ]);
+    $entries = json_decode($request->entries, true);
 
-    Transaksi::create([
-        'user_id'      => Auth::id(),
-        'kategori_id'  => $request->kategori_id,
-        'jenis'        => $request->jenis,
-        'tanggal'      => $request->tanggal,
-        'nominal'      => $request->nominal,
-        'keterangan'   => $request->keterangan,
-    ]);
+    if (empty($entries)) {
+        return back()->with('error', 'Belum ada transaksi yang akan disimpan.');
+    }
 
-    return redirect('/transaksi')
-        ->with('success', 'Transaksi berhasil ditambahkan.');
+    foreach ($entries as $entry) {
+
+        Transaksi::create([
+            'user_id'      => Auth::id(),
+            'kategori_id'  => $entry['kategori_id'],
+            'jenis'        => $entry['jenis'],
+            'tanggal'      => $entry['tanggal'],
+            'nominal'      => $entry['nominal'],
+            'keterangan'   => $entry['keterangan'] ?? null,
+        ]);
+
+    }
+
+    return redirect()->route('transaksi.index')
+        ->with('success', 'Semua transaksi berhasil disimpan.');
 }
 
 //edit transaksi
@@ -139,4 +141,6 @@ public function hapus($id)
     return redirect('/transaksi')
         ->with('success', 'Transaksi berhasil dihapus.');
 }
+
+
 }

@@ -12,54 +12,175 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background: #f4f7fc;
+            background: linear-gradient(135deg, #f0f4f8 0%, #dbeafe 50%, #e0e7ff 100%);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+            padding: 2rem 0;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-animation .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: floatOrb 20s ease-in-out infinite;
+        }
+
+        .bg-animation .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(11, 126, 75, 0.12), transparent);
+            top: -10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-animation .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(29, 78, 216, 0.10), transparent);
+            bottom: -10%;
+            left: -10%;
+            animation-delay: -5s;
+        }
+
+        .bg-animation .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.08), transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -40px) scale(1.1); }
+            50% { transform: translate(-20px, 30px) scale(0.9); }
+            75% { transform: translate(40px, 20px) scale(1.05); }
         }
 
         .page-wrapper {
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto;
             padding: 2rem 1rem;
             width: 100%;
+            position: relative;
+            z-index: 1;
         }
 
         /* Card Utama */
         .main-card {
-            background: #ffffff;
-            border: none;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
             border-radius: 28px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
             overflow: hidden;
-            transition: box-shadow 0.2s ease;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: fadeInUp 0.8s ease;
         }
 
         .main-card:hover {
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Header Card */
         .card-header-custom {
-            background: linear-gradient(135deg, #0b7e4b 0%, #0a6a3f 100%);
+            background: linear-gradient(135deg, #0b7e4b 0%, #0ea85e 50%, #34d399 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease infinite;
             padding: 1.5rem 2rem;
             border-bottom: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header-custom::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .card-header-custom h4 {
             color: white;
-            font-weight: 700;
+            font-weight: 800;
             font-size: 1.5rem;
             margin: 0;
             display: flex;
             align-items: center;
             gap: 12px;
+            position: relative;
+            z-index: 1;
         }
 
         .card-header-custom h4 i {
             font-size: 1.8rem;
+            animation: pulseIcon 2s ease-in-out infinite;
+        }
+
+        .card-header-custom .badge-entry {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+            margin-left: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes pulseIcon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
         }
 
         /* Body Card */
@@ -67,48 +188,152 @@
             padding: 2rem 2rem 2.2rem;
         }
 
+        /* ========================= */
+        /* NOTIFICATION */
+        /* ========================= */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 420px;
+            width: 100%;
+            animation: slideInRight 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideOutRight {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(50px); }
+        }
+
+        .notification {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .notification:hover { transform: scale(1.02); }
+        .notification::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+        .notification.success::before { background: linear-gradient(180deg, #0b7e4b, #34d399); }
+        .notification.error::before { background: linear-gradient(180deg, #b91c1c, #f87171); }
+
+        .notification .icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .notification.success .icon-wrapper { background: #d1fae5; color: #0b7e4b; }
+        .notification.error .icon-wrapper { background: #fee2e2; color: #b91c1c; }
+
+        .notification .content { flex: 1; }
+        .notification .content .title { font-weight: 700; font-size: 0.95rem; color: #1a2634; margin-bottom: 2px; }
+        .notification .content .message { font-size: 0.85rem; color: #6c7a8a; line-height: 1.4; }
+
+        .notification .close-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .notification .close-btn:hover { color: #1a2634; transform: rotate(90deg); }
+
+        .notification .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #0b7e4b, #34d399);
+            animation: progressShrink 4s linear forwards;
+        }
+        .notification.error .progress-bar { background: linear-gradient(90deg, #b91c1c, #f87171); }
+
+        @keyframes progressShrink {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* ========================= */
         /* Alert Error */
+        /* ========================= */
         .alert-error {
             border: none;
             border-radius: 16px;
             padding: 1rem 1.4rem;
-            background: #fee9e7;
+            background: rgba(254, 233, 231, 0.8);
+            backdrop-filter: blur(5px);
             color: #991b1b;
             font-weight: 500;
             display: flex;
             align-items: flex-start;
             gap: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
             margin-bottom: 1.8rem;
+            border-left: 4px solid #b91c1c;
+            animation: fadeIn 0.5s ease;
         }
 
-        .alert-error i {
-            font-size: 1.4rem;
-            margin-top: 2px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        .alert-error ul {
-            margin: 0;
-            padding-left: 1.2rem;
+        .alert-error i { font-size: 1.4rem; margin-top: 2px; }
+        .alert-error ul { margin: 0; padding-left: 1.2rem; }
+        .alert-error ul li { margin-bottom: 2px; }
+
+        /* ========================= */
+        /* Form Input */
+        /* ========================= */
+        .form-input-area {
+            background: rgba(248, 250, 252, 0.5);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(233, 237, 244, 0.3);
         }
 
-        .alert-error ul li {
-            margin-bottom: 2px;
-        }
-
-        /* Form Group */
         .form-group-custom {
-            margin-bottom: 1.8rem;
+            margin-bottom: 0.5rem;
         }
 
         .form-group-custom label {
             font-weight: 600;
             color: #1a2634;
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            margin-bottom: 0.3rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .form-group-custom label i {
@@ -116,66 +341,192 @@
         }
 
         .form-control-custom {
-            border: 2px solid #e9edf4;
-            border-radius: 16px;
-            padding: 0.8rem 1.2rem;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            background: #fafcff;
+            border: 2px solid rgba(233, 237, 244, 0.5);
+            border-radius: 12px;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.9rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
             color: #1a2634;
+            width: 100%;
         }
 
         .form-control-custom:focus {
             border-color: #0b7e4b;
             box-shadow: 0 0 0 4px rgba(11, 126, 75, 0.1);
-            background: #ffffff;
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.01);
         }
 
         .form-control-custom::placeholder {
             color: #aab7c9;
         }
 
-        /* Tombol */
+        .btn-tambah-entry {
+            background: linear-gradient(135deg, #0b7e4b 0%, #0ea85e 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(11, 126, 75, 0.2);
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .btn-tambah-entry:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(11, 126, 75, 0.3);
+            color: white;
+        }
+
+        /* ========================= */
+        /* Tabel */
+        /* ========================= */
+        .table-wrapper {
+            border-radius: 14px;
+            border: 1px solid rgba(233, 237, 244, 0.3);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            min-height: 80px;
+        }
+
+        .table-custom {
+            margin-bottom: 0;
+            font-size: 0.85rem;
+        }
+
+        .table-custom thead {
+            background: rgba(248, 250, 252, 0.5);
+        }
+
+        .table-custom thead th {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #475569;
+            border-bottom: 2px solid rgba(233, 237, 244, 0.3);
+            padding: 0.7rem 0.8rem;
+            white-space: nowrap;
+        }
+
+        .table-custom tbody td {
+            padding: 0.6rem 0.8rem;
+            vertical-align: middle;
+            border-bottom: 1px solid rgba(241, 244, 250, 0.3);
+        }
+
+        .table-custom tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-custom tbody tr:hover {
+            background: rgba(248, 250, 252, 0.3);
+        }
+
+        .table-custom .badge-kategori {
+            background: #eef2f7;
+            color: #1a2634;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .btn-hapus-item {
+            background: rgba(185, 28, 28, 0.08);
+            border: none;
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            color: #b91c1c;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-hapus-item:hover {
+            background: rgba(185, 28, 28, 0.2);
+            transform: scale(1.05);
+        }
+
+        .empty-table {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .empty-table i {
+            font-size: 3rem;
+            color: #d0dbe8;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ========================= */
+        /* Tombol Aksi */
+        /* ========================= */
         .btn-group-custom {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-top: 0.5rem;
         }
 
-        .btn-simpan {
-            background: #0b7e4b;
+        .btn-simpan-semua {
+            background: linear-gradient(135deg, #0b7e4b 0%, #0ea85e 50%, #34d399 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease infinite;
             border: none;
-            padding: 0.7rem 2.5rem;
+            padding: 0.8rem 2.5rem;
             border-radius: 40px;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 1rem;
             color: white;
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(11, 126, 75, 0.25);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 16px rgba(11, 126, 75, 0.3);
             flex: 1;
             justify-content: center;
             min-width: 140px;
+            position: relative;
+            overflow: hidden;
         }
 
-        .btn-simpan:hover {
-            background: #09653b;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(11, 126, 75, 0.3);
+        .btn-simpan-semua::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-simpan-semua:hover::before { left: 100%; }
+        .btn-simpan-semua:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 28px rgba(11, 126, 75, 0.4);
             color: white;
         }
-
-        .btn-simpan:active {
-            transform: translateY(0);
-        }
+        .btn-simpan-semua:active { transform: scale(0.95); }
 
         .btn-batal {
-            background: #f1f4fa;
-            border: 2px solid #e9edf4;
-            padding: 0.7rem 2.5rem;
+            background: rgba(241, 244, 250, 0.6);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(233, 237, 244, 0.3);
+            padding: 0.8rem 2.5rem;
             border-radius: 40px;
             font-weight: 600;
             font-size: 1rem;
@@ -183,7 +534,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             flex: 1;
             justify-content: center;
             min-width: 140px;
@@ -191,73 +542,108 @@
         }
 
         .btn-batal:hover {
-            background: #e9edf4;
+            background: rgba(238, 242, 247, 0.9);
             border-color: #d0dbe8;
             color: #1a2634;
             transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-simpan-semua.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .btn-simpan-semua.loading .spinner {
+            display: inline-block;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========================= */
+        /* Total */
+        /* ========================= */
+        .total-row {
+            background: rgba(248, 250, 252, 0.5);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .total-row td {
+            padding: 0.8rem;
+        }
+
+        .total-row .total-value {
+            color: #0b7e4b;
         }
 
         /* Responsif */
         @media (max-width: 768px) {
-            .page-wrapper {
-                padding: 1rem 0.75rem;
-            }
-
-            .card-header-custom {
-                padding: 1.2rem 1.2rem;
-            }
-
-            .card-header-custom h4 {
-                font-size: 1.2rem;
-            }
-
-            .card-header-custom h4 i {
-                font-size: 1.4rem;
-            }
-
-            .card-body-custom {
-                padding: 1.5rem 1.2rem 1.8rem;
-            }
-
-            .form-group-custom label {
-                font-size: 0.85rem;
-            }
-
-            .form-control-custom {
-                padding: 0.7rem 1rem;
-                font-size: 0.95rem;
-                border-radius: 14px;
-            }
-
-            .btn-simpan, .btn-batal {
-                padding: 0.6rem 1.5rem;
-                font-size: 0.9rem;
-                min-width: 100px;
-            }
+            body { padding: 1rem 0; }
+            .page-wrapper { padding: 1rem 0.75rem; }
+            .card-header-custom { padding: 1.2rem 1.2rem; }
+            .card-header-custom h4 { font-size: 1.2rem; }
+            .card-body-custom { padding: 1.5rem 1.2rem 1.8rem; }
+            .form-input-area { padding: 1rem; }
+            .table-custom { font-size: 0.75rem; }
+            .table-custom thead th { font-size: 0.65rem; padding: 0.4rem 0.5rem; }
+            .table-custom tbody td { padding: 0.4rem 0.5rem; }
+            .btn-simpan-semua, .btn-batal { padding: 0.6rem 1.5rem; font-size: 0.9rem; }
+            .card-header-custom .badge-entry { font-size: 0.65rem; padding: 0.2rem 0.8rem; }
+            .notification-container { top: 10px; right: 10px; max-width: calc(100% - 20px); }
         }
 
         @media (max-width: 576px) {
-            .btn-group-custom {
-                flex-direction: column;
-            }
-
-            .btn-simpan, .btn-batal {
-                width: 100%;
-                flex: none;
-            }
-
-            .card-header-custom h4 {
-                font-size: 1.1rem;
-            }
-
-            .alert-error {
-                font-size: 0.9rem;
-                padding: 0.8rem 1rem;
-            }
+            .btn-group-custom { flex-direction: column; }
+            .btn-simpan-semua, .btn-batal { width: 100%; flex: none; }
+            .card-header-custom h4 { font-size: 1.1rem; }
+            .form-group-custom label { font-size: 0.7rem; }
+            .form-control-custom { font-size: 0.8rem; padding: 0.5rem 0.6rem; }
+            .btn-tambah-entry { font-size: 0.8rem; padding: 0.5rem; }
+            .table-custom { font-size: 0.65rem; }
+            .table-custom thead th { font-size: 0.55rem; padding: 0.3rem 0.3rem; }
+            .table-custom tbody td { padding: 0.3rem 0.3rem; }
         }
     </style>
 </head>
 <body>
+
+{{-- Animated Background --}}
+<div class="bg-animation">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+</div>
+
+{{-- Notification Container --}}
+<div class="notification-container" id="notificationContainer">
+    @if(session('success'))
+        <div class="notification success">
+            <div class="icon-wrapper"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="content">
+                <div class="title">Berhasil! 🎉</div>
+                <div class="message">{{ session('success') }}</div>
+            </div>
+            <button class="close-btn" onclick="closeNotification(this)"><i class="bi bi-x"></i></button>
+            <div class="progress-bar"></div>
+        </div>
+    @endif
+    @if(session('error'))
+        <div class="notification error">
+            <div class="icon-wrapper"><i class="bi bi-x-circle-fill"></i></div>
+            <div class="content">
+                <div class="title">Gagal! 😢</div>
+                <div class="message">{{ session('error') }}</div>
+            </div>
+            <button class="close-btn" onclick="closeNotification(this)"><i class="bi bi-x"></i></button>
+            <div class="progress-bar"></div>
+        </div>
+    @endif
+</div>
 
 <div class="page-wrapper">
 
@@ -268,6 +654,7 @@
             <h4>
                 <i class="bi bi-plus-circle"></i>
                 Tambah Kategori
+                <span class="badge-entry" id="entryCount">0 Entri</span>
             </h4>
         </div>
 
@@ -289,34 +676,81 @@
                 </div>
             @endif
 
-            {{-- Form --}}
-            <form action="/kategori/simpan" method="POST">
-                @csrf
+            {{-- Form Input Area --}}
+            <div class="form-input-area">
+                <form id="formTambah" onsubmit="return false;">
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="form-group-custom">
+                                <label for="inputNamaKategori">
+                                    <i class="bi bi-tag"></i> Nama Kategori
+                                </label>
+                                <input
+                                    type="text"
+                                    id="inputNamaKategori"
+                                    class="form-control form-control-custom"
+                                    placeholder="Contoh: Makanan, Transportasi, Gaji"
+                                    autofocus
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <button type="button" class="btn-tambah-entry" onclick="tambahKeTabel()">
+                                <i class="bi bi-plus-lg"></i> Tambahkan ke Daftar
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
 
-                <div class="form-group-custom">
-                    <label for="namaKategori">
-                        <i class="bi bi-tag"></i> Nama Kategori
-                    </label>
-                    <input
-                        type="text"
-                        name="nama"
-                        id="namaKategori"
-                        class="form-control form-control-custom"
-                        value="{{ old('nama') }}"
-                        placeholder="Contoh: Makanan, Transportasi, Gaji"
-                        required
-                        autofocus>
+            {{-- Tabel --}}
+            <div class="table-wrapper">
+                <div class="table-responsive">
+                    <table class="table table-custom" id="tabelKategori">
+                        <thead>
+                            <tr>
+                                <th style="width:5%;">#</th>
+                                <th style="width:75%;">Nama Kategori</th>
+                                <th style="width:20%;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelBody">
+                            <tr id="emptyRow">
+                                <td colspan="3">
+                                    <div class="empty-table">
+                                        <i class="bi bi-inbox"></i>
+                                        <p>Belum ada kategori ditambahkan</p>
+                                        <small class="text-muted">Isi form di atas dan klik "Tambahkan ke Daftar"</small>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                        <tfoot id="tabelFooter" style="display:none;">
+                            <tr class="total-row">
+                                <td colspan="2" class="text-end"><strong>Total Kategori</strong></td>
+                                <td><strong class="total-value" id="totalKategori">0</strong></td>
+                            </tr>
+                        </tfoot>
+                    </table>
                 </div>
+            </div>
+
+            {{-- Form Submit --}}
+            <form action="{{ route('kategori.simpan') }}" method="POST" id="kategoriForm">
+                @csrf
+                <input type="hidden" name="entries" id="entriesData" value="[]">
 
                 <div class="btn-group-custom">
-                    <button type="submit" class="btn-simpan">
-                        <i class="bi bi-check-lg"></i> Simpan
+                    <button type="submit" class="btn-simpan-semua" id="submitBtn">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Simpan Semua</span>
                     </button>
-                    <a href="/kategori" class="btn-batal">
+                    <a href="{{ route('kategori.index') }}" class="btn-batal">
                         <i class="bi bi-x-lg"></i> Batal
                     </a>
                 </div>
-
             </form>
 
         </div>
@@ -325,7 +759,176 @@
 
 </div>
 
-{{-- Bootstrap JS (optional) --}}
+{{-- ========================= --}}
+{{-- JAVASCRIPT --}}
+{{-- ========================= --}}
+<script>
+    let dataEntries = [];
+
+    // Close notification
+    function closeNotification(btn) {
+        const notification = btn.closest('.notification');
+        notification.style.animation = 'slideOutRight 0.4s ease forwards';
+        setTimeout(() => { notification.remove(); }, 500);
+    }
+
+    // ========================================
+    // TAMBAH KE TABEL
+    // ========================================
+    function tambahKeTabel() {
+        const input = document.getElementById('inputNamaKategori');
+        const nama = input.value.trim();
+
+        // Validasi
+        if (!nama) {
+            alert('Silakan isi nama kategori terlebih dahulu!');
+            input.focus();
+            return;
+        }
+
+        if (nama.length > 100) {
+            alert('Nama kategori maksimal 100 karakter!');
+            input.focus();
+            return;
+        }
+
+        // Cek duplikat di array
+        const exists = dataEntries.some(item => item.nama.toLowerCase() === nama.toLowerCase());
+        if (exists) {
+            alert('Kategori "' + nama + '" sudah ada di daftar!');
+            input.focus();
+            input.select();
+            return;
+        }
+
+        // Simpan ke array
+        dataEntries.push({
+            nama: nama
+        });
+
+        // Reset input
+        input.value = '';
+        input.focus();
+
+        // Update tabel
+        renderTabel();
+    }
+
+    // ========================================
+    // RENDER TABEL
+    // ========================================
+    function renderTabel() {
+        const tbody = document.getElementById('tabelBody');
+        const footer = document.getElementById('tabelFooter');
+        const emptyRow = document.getElementById('emptyRow');
+
+        // Hapus semua baris kecuali empty row
+        while (tbody.children.length > 0) {
+            tbody.removeChild(tbody.lastChild);
+        }
+
+        if (dataEntries.length === 0) {
+            tbody.appendChild(emptyRow);
+            footer.style.display = 'none';
+            document.getElementById('entryCount').textContent = '0 Entri';
+            return;
+        }
+
+        dataEntries.forEach((item, index) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td><span class="badge-kategori"><i class="bi bi-folder me-1"></i>${item.nama}</span></td>
+                <td>
+                    <button type="button" class="btn-hapus-item" onclick="hapusItem(${index})">
+                        <i class="bi bi-trash"></i> Hapus
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+
+        // Update footer
+        footer.style.display = 'table-footer-group';
+        document.getElementById('totalKategori').textContent = dataEntries.length;
+
+        // Update counter
+        document.getElementById('entryCount').textContent = dataEntries.length + ' Entri';
+    }
+
+    // ========================================
+    // HAPUS ITEM
+    // ========================================
+    function hapusItem(index) {
+        if (confirm('Hapus kategori "' + dataEntries[index].nama + '" dari daftar?')) {
+            dataEntries.splice(index, 1);
+            renderTabel();
+        }
+    }
+
+    // ========================================
+    // ENTER KEY UNTUK TAMBAH
+    // ========================================
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+            const target = e.target;
+            if (target.id === 'inputNamaKategori') {
+                e.preventDefault();
+                tambahKeTabel();
+            }
+        }
+    });
+
+    // ========================================
+    // SUBMIT FORM
+    // ========================================
+    document.getElementById('kategoriForm').addEventListener('submit', function(e) {
+        if (dataEntries.length === 0) {
+            e.preventDefault();
+            alert('Silakan tambahkan minimal 1 kategori terlebih dahulu!');
+            return;
+        }
+
+        // Konversi dataEntries ke format yang sesuai
+        const entries = dataEntries.map(item => ({
+            nama: item.nama
+        }));
+
+        document.getElementById('entriesData').value = JSON.stringify(entries);
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.classList.add('loading');
+        submitBtn.innerHTML = `
+            <span class="spinner"><i class="bi bi-arrow-repeat"></i></span>
+            <span>Menyimpan...</span>
+        `;
+    });
+
+    // ========================================
+    // AUTO CLOSE NOTIFICATION
+    // ========================================
+    document.addEventListener('DOMContentLoaded', function() {
+        const notifications = document.querySelectorAll('.notification');
+        notifications.forEach(notif => {
+            setTimeout(() => {
+                if (notif.parentNode) {
+                    notif.style.animation = 'slideOutRight 0.4s ease forwards';
+                    setTimeout(() => { if (notif.parentNode) notif.remove(); }, 500);
+                }
+            }, 4000);
+        });
+    });
+
+    // Escape key to close notification
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            const notif = document.querySelector('.notification');
+            if (notif) closeNotification(notif.querySelector('.close-btn'));
+        }
+    });
+</script>
+
+{{-- Bootstrap JS --}}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
 </script>
 
